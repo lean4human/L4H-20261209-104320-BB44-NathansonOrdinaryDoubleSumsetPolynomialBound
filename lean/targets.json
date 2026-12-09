@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-104320-BB44-NathansonOrdinaryDoubleSumsetPolynomialBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist positive integers $c$ and $n$ such that for every integer $k\\ge1$ and every integer $t$ with\n$$\n2k-1\\le t\\le\\binom{k+1}{2},\n$$\nthere is a set $A$ of $k$ integers in $[0,ck^n]$ satisfying $|A+A|=t$?",
+          "title": "Nathanson’s polynomial coordinate bound for ordinary double sumsets",
+          "value": "A polynomial bound places witnesses for the entire range of ordinary double-sumset sizes inside one interval of polynomial length in k. Each size in the range has a realization whose coordinates require only O(log(k+1)) bits."
+        },
+        "zh": {
+          "statement": "是否存在正整数 $c,n$，使得对每个整数 $k\\ge1$ 和每个满足\n$$\n2k-1\\le t\\le\\binom{k+1}{2}\n$$\n的整数 $t$，都能在区间 $[0,ck^n]$ 内找到一个含 $k$ 个整数的集合 $A$，满足 $|A+A|=t$？",
+          "title": "Nathanson 的普通双和集多项式坐标界",
+          "value": "一个长度关于 k 为多项式的区间就足以容纳普通双和集每种可达大小的见证。每种大小都有一组坐标，每个坐标的二进制表示只需 O(log(k+1)) 位。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Melvyn B. Nathanson"
+        ],
+        "locator": "arXiv:2411.02365v5, §4, Problem 6, p. 11, the final two sentences asking for a polynomial bound on the coordinates of A. arXiv:2603.15556v4, §4, Problem 1, p. 4, the ordinary double-sumset question for k ≥ 2.",
+        "path": "README.md",
+        "prior_credit": "Nathanson posed the question and proved that the full interval of ordinary double-sumset sizes is attainable using coordinates in [0, 2^k − 1] (Theorem 5 of arXiv:2411.02365v5).",
+        "revision": "68710fc091da01178cf7d6d45436913719019525",
+        "sha256": "d9b69d434c8cf63d12344fa6f9a32e7df5ff8a6c2d781b1cb58dd65de9c00d6f"
+      },
+      "state": "preparing",
+      "target_digest": "4e2d6925f605f82a28d59588bbad74d3c9589e053cb99e123276f927d06e597c"
+    }
+  }
 }
