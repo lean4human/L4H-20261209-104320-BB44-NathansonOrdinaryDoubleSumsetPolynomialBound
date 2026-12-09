@@ -24,6 +24,30 @@
           "value": "一个长度关于 k 为多项式的区间就足以容纳普通双和集每种可达大小的见证。每种大小都有一组坐标，每个坐标的二进制表示只需 O(log(k+1)) 位。"
         }
       },
+      "review": {
+        "boundary_cases": "Both inequalities on t and both interval endpoints are inclusive. When k = 1, only t = 1 is admissible and {0} works. The k ≥ 1 guard excludes the natural-subtraction behavior at zero.",
+        "correspondence": {
+          "conclusion": "For every admissible k and t, a k-element witness lies in the closed interval and has ordinary double-sumset cardinality t. The target asserts existence in the affirmative direction.",
+          "correspondence": "Integer interval membership agrees with the finite natural interval, and the embedding preserves distinct element and sum counts. The positive restrictions on the polynomial constants preserve the existence assertion. Relative to the later formulation, the frozen target also covers k = 1, handled by {0}.",
+          "definitions": "Ordinary double sums allow repeated summands and count distinct sum values. A finite natural-number set in Finset.Icc 0 (c * k ^ n) represents a finite integer set in the paper's closed interval.",
+          "hypotheses": "The same positive integers c and n are selected before the positive k and the admissible integer t. Each t is positive and the interval coordinates are nonnegative, so Lean represents both without loss over the naturals.",
+          "reviewer": "site-review-ZbC4MJHx28E3GA-u6Hz38vHn4sMlSpJMxB27lAsGXc4",
+          "scope": "The target corresponds to the ordinary polynomial coordinate question. The running-time question in 2025 Problem 6 and the restricted question in Problem 7 have independent specifications. The sources give the admissible range and exponential witnesses, and the pinned TrureTuring ordinary branch gives the quartic bound.",
+          "source_statement": "The coordinate-bound sentences of Melvyn B. Nathanson's Problem 6, arXiv:2411.02365v5, §4, p. 11, agree with the ordinary subquestion of Problem 1, arXiv:2603.15556v4, §4, p. 4. Theorem 5 and the later Theorem 1 identify the admissible counts."
+        },
+        "dependencies": "The statement uses Mathlib pointwise Finset addition, binomial coefficients and finite natural-number intervals. The proof adapter uses result.1 at TrureTuring commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "The two constants, size and count use naturals with the stated positivity and admissibility conditions. The source's integer witnesses lie in a nonnegative interval, and the target uses finite natural-number sets.",
+        "evidence": {
+          "audit_sha256": "e083fcca936cb4543810b9ede9f37cfbdd6a61c2cdc29c1943a0d2c797eba832",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d2b400607ccd9fc0c9075b2a81be5fcf025a4d70deea5b291a451c46949dcf0"
+        },
+        "nonvacuity": "For k = 2, t = 3 is admissible and a witness needs two distinct coordinates. For k = 3, counts five and six are both admissible and are realized by {0,1,2} and {0,1,3}, respectively.",
+        "preparer": "site-publication-68710fc091da01178cf7d6d45436913719019525",
+        "reviewer": "site-review-ZbC4MJHx28E3GA-u6Hz38vHn4sMlSpJMxB27lAsGXc4",
+        "source_sha256": "d9b69d434c8cf63d12344fa6f9a32e7df5ff8a6c2d781b1cb58dd65de9c00d6f",
+        "target_digest": "4e2d6925f605f82a28d59588bbad74d3c9589e053cb99e123276f927d06e597c"
+      },
       "source": {
         "authors": [
           "Melvyn B. Nathanson"
@@ -34,7 +58,7 @@
         "revision": "68710fc091da01178cf7d6d45436913719019525",
         "sha256": "d9b69d434c8cf63d12344fa6f9a32e7df5ff8a6c2d781b1cb58dd65de9c00d6f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4e2d6925f605f82a28d59588bbad74d3c9589e053cb99e123276f927d06e597c"
     }
   }

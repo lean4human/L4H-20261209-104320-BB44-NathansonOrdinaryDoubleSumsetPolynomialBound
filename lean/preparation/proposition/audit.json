@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Extending the 2026 restatement to k = 1 preserves the same constants. Its only admissible count is t = 1, realized by the singleton {0} for every positive c and n.",
+      "clause": "uniform-positive-constants",
+      "conclusion": "The proposition asks for the existence of a single polynomial bound valid for the entire ordinary realization range. The upstream witness specializes that existential to 32 and 4.",
+      "definitions": "The coordinate ceiling is a monomial c times k raised to the natural exponent n. The conjuncts 0 < c and 0 < n encode the frozen reading's positive integers.",
+      "dependencies": "Natural-number order, multiplication and exponentiation give the same ceiling as integer arithmetic on these nonnegative inputs. Positivity is explicit in the frozen target.",
+      "hypotheses": "Section 1 of arXiv:2411.02365v5 makes n positive. The admissible input k = 2 and t = 3 requires two distinct nonnegative coordinates, so a valid c is positive. In the 2026 restatement an integer exponent can also be increased to at least one since k ≥ 2.",
+      "nonvacuity": "The instance k = 2 and t = 3 meets the bounds and requires a genuine two-element witness, so a coordinate ceiling of zero cannot satisfy the universal clause.",
+      "quantifiers": "The existential c and n precede both universal variables. The same two constants apply to every admissible input, with the witness A chosen inside the universal scope.",
+      "scope_and_credit": "Melvyn B. Nathanson asks for the polynomial bound in 2025 Problem 6 and restates the ordinary branch in 2026 Problem 1. The quartic choice comes from the fixed TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both range endpoints use weak inequalities. For k = 1 the endpoints both equal one, and for k = 2 they both equal three. The k ≥ 1 guard excludes zero.",
+      "clause": "admissible-k-and-t",
+      "conclusion": "The three Lean antecedents identify exactly the ordinary admissible inputs. For each one the consequent requires realizability inside the common polynomial interval.",
+      "definitions": "ArXiv:2411.02365v5 Theorem 5 and Problem 6 give R_Z(2,k) as the integer interval from 2k−1 to (k²+k)/2. The latter is Nat.choose (k+1) 2.",
+      "dependencies": "The explicit interval uses Mathlib's natural binomial coefficient. The range equation follows from the ordinary sumset proof of Theorem 5 on pp. 8–9 and appears again in Theorem 1 of the 2026 paper.",
+      "hypotheses": "The paper's positive k makes 2k−1 positive and ensures Lean's natural subtraction computes the same value as integer subtraction. Every admissible integer t is therefore representable as a natural.",
+      "nonvacuity": "The difference between the upper and lower endpoints is (k−1)(k−2)/2 for k ≥ 2. The k = 3 case contains two distinct admissible counts, five and six.",
+      "quantifiers": "For each k at least one the implications introduce every t between the two inclusive limits. The witness obligation applies separately to every such pair.",
+      "scope_and_credit": "Nathanson proves the ordinary admissible interval and an exponential coordinate bound in Theorem 5. Its proof and Problem 6 resolve the stray restricted-sum notation in the theorem's last line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive k condition forces the witness to be nonempty. At k = 1 the singleton {0} has the required cardinality and fits the interval.",
+      "clause": "witness-cardinality",
+      "conclusion": "The equality A.card = k gives the required set size for the same A that meets the coordinate and sumset clauses.",
+      "definitions": "A finite set of integers constrained to the stated interval is equivalent to a Finset of natural numbers under the natural-to-integer embedding. Finset.card counts its distinct elements.",
+      "dependencies": "Mathlib's Finset represents finite sets with unique elements. Injective conversion of its elements into the integers preserves cardinality and ordinary addition.",
+      "hypotheses": "The witness must have exactly k elements under the same k that occurs in the range and the coordinate ceiling. Every integer in the required interval is nonnegative.",
+      "nonvacuity": "The paper's initial examples {0,1,2} and {0,1,3} both have cardinality three, and they witness the two distinct admissible counts at that size under the quartic ceiling.",
+      "quantifiers": "The existential witness is introduced for an already fixed admissible k and t. It may depend on both inputs under the same uniform constants.",
+      "scope_and_credit": "The cardinality requirement comes from Nathanson's original wording |A| = k. The pinned ordinary construction supplies witnesses for every admissible pair, including the singleton.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coordinates equal to either endpoint are permitted. The singleton at k = 1 uses the lower endpoint, and the upper endpoint remains admissible for all positive k.",
+      "clause": "closed-coordinate-interval",
+      "conclusion": "Every witness coordinate lies between zero and the common polynomial ceiling. The polynomial bound applies to the coordinates of A.",
+      "definitions": "For naturals x, membership in Finset.Icc 0 (c * k ^ n) is precisely 0 ≤ x and x ≤ c * k ^ n. The corresponding integer interval retains both endpoints.",
+      "dependencies": "Mathlib's natural interval finset gives a finite closed interval. Natural-to-integer coercion preserves order and the nonnegative arithmetic of the ceiling.",
+      "hypotheses": "The interval uses the input k and the positive global constants. The subset clause allows any positions within the interval, including a positive minimum.",
+      "nonvacuity": "For the upstream constants and k = 2 the interval is [0,512], which contains the two-element witness {0,1} realizing t = 3.",
+      "quantifiers": "Subset membership constrains every element of the chosen A, with the same c and n at all admissible k and t.",
+      "scope_and_credit": "The closed interval is explicit in both Nathanson questions. The exponential interval is a prior result from Nathanson, and the tighter quartic ceiling is supplied by TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal sum 0+0 gives the unique element at k = 1. For {0,1}, the diagonal sums supply 0 and 2 and the mixed sum supplies 1.",
+      "clause": "ordinary-sumset-cardinality",
+      "conclusion": "The equality (A + A).card = t is exactly |2A| = t for the ordinary two-fold sumset in both sources.",
+      "definitions": "Finset pointwise addition contains a+b whenever a and b belong to A, including a=b. Finset.card counts distinct values after the pair sums are collected.",
+      "dependencies": "The target imports pointwise Finset addition. The injection of the naturals into the integers preserves addition and distinct sum values, so it preserves the resulting cardinality.",
+      "hypotheses": "The same A satisfies A.card = k and the closed interval condition. No distinctness constraint is imposed on the two summands.",
+      "nonvacuity": "For A = {0,1,2}, different unordered summand pairs produce the common sum 2, and the cardinality of the ordinary sumset is five.",
+      "quantifiers": "A single witness A must realize the count t. Its pointwise sum ranges over all pairs of elements of that same A.",
+      "scope_and_credit": "The ordinary cardinality equation appears in 2025 Problem 6 and 2026 Problem 1. TrureTuring result.1 proves this branch, and result.2 addresses the separate restricted coordinate question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d2b400607ccd9fc0c9075b2a81be5fcf025a4d70deea5b291a451c46949dcf0",
+  "repository": "lean4human/L4H-20261209-104320-BB44-NathansonOrdinaryDoubleSumsetPolynomialBound",
+  "reviewer_operation": "site-review-ZbC4MJHx28E3GA-u6Hz38vHn4sMlSpJMxB27lAsGXc4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README asks the complete ordinary polynomial coordinate subquestion in the final two sentences of 2025 Problem 6. It matches the explicit ordinary subquestion of 2026 Problem 1, with the harmless singleton case at k = 1. The original definition allows diagonal pairs, Theorem 5 gives the inclusive integer range of t, and the statement requires one pair of constants for all k,t and a k-element integer witness with all coordinates in the closed interval. Each condition is represented by an anchored Lean fragment. The 2025 running-time question and the restricted sums in 2025 Problem 7 and 2026 Problem 1 are separate requests. The 2026 ordinary subexponential prompt is also answered by the stronger polynomial bound.",
+  "source_digest": "d9b69d434c8cf63d12344fa6f9a32e7df5ff8a6c2d781b1cb58dd65de9c00d6f",
+  "target_id": "proposition"
+}
