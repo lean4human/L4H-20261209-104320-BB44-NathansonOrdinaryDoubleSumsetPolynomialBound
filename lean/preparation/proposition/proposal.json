@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist positive integers $c$ and $n$ such that for every integer $k\\ge1$ and every integer $t$ with",
+      "id": "uniform-positive-constants",
+      "lean_fragment": "∃ c n : ℕ, 0 < c ∧ 0 < n ∧\n    ∀ k t : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $k\\ge1$ and every integer $t$ with\n$$\n2k-1\\le t\\le\\binom{k+1}{2},\n$$",
+      "id": "admissible-k-and-t",
+      "lean_fragment": "∀ k t : ℕ, 1 ≤ k → 2 * k - 1 ≤ t → t ≤ (k + 1).choose 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a set $A$ of $k$ integers",
+      "id": "witness-cardinality",
+      "lean_fragment": "∃ A : Finset ℕ, A.card = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The interval $[0,ck^n]$ includes both endpoints.",
+      "id": "closed-coordinate-interval",
+      "lean_fragment": "A ⊆ Finset.Icc 0 (c * k ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary double sumset is $A+A=\\{a+b:a,b\\in A\\}$, with $a=b$ allowed. Its cardinality counts distinct sums.",
+      "id": "ordinary-sumset-cardinality",
+      "lean_fragment": "(A + A).card = t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-68710fc091da01178cf7d6d45436913719019525",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the two constants uniform in the size of the set and the requested cardinality. The proof adapter supplies c = 32 and n = 4 and uses the ordinary component of the upstream theorem.",
+      "credit": "Melvyn B. Nathanson posed the coordinate question in arXiv:2411.02365v5, §4, Problem 6, p. 11, and restated it in arXiv:2603.15556v4, §4, Problem 1, p. 4. TrureTuring's fixed result gives an affirmative quartic bound.",
+      "motivation": "A common polynomial interval controls the size of the coordinates needed to realize every attainable ordinary double-sumset cardinality. It improves the exponential coordinate magnitude in Nathanson's Theorem 5.",
+      "statement": "Do there exist positive integers $c$ and $n$ such that for every integer $k\\ge1$ and every integer $t$ with\n$$\n2k-1\\le t\\le\\binom{k+1}{2},\n$$\nthere is a set $A$ of $k$ integers in $[0,ck^n]$ satisfying $|A+A|=t$?",
+      "title": "Nathanson’s polynomial coordinate bound for ordinary double sumsets"
+    },
+    "zh": {
+      "contribution": "目标明确要求所有集合大小和所求基数共用两个常数。解答取 c = 32 与 n = 4，使用上游定理的普通双和集分量。",
+      "credit": "Melvyn B. Nathanson 在 arXiv:2411.02365v5 第 4 节第 6 题第 11 页提出坐标界问题，并在 arXiv:2603.15556v4 第 4 节第 1 题第 4 页重述。固定版本的 TrureTuring 声明给出肯定的四次界。",
+      "motivation": "统一多项式区间约束了实现每个可达普通双和集大小所需的坐标，并改进了 Nathanson 定理 5 给出的指数坐标界。",
+      "statement": "是否存在正整数 $c,n$，使得对每个整数 $k\\ge1$ 和每个满足\n$$\n2k-1\\le t\\le\\binom{k+1}{2}\n$$\n的整数 $t$，都能在区间 $[0,ck^n]$ 内找到一个含 $k$ 个整数的集合 $A$，满足 $|A+A|=t$？",
+      "title": "Nathanson 的普通双和集多项式坐标界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-104320-BB44-NathansonOrdinaryDoubleSumsetPolynomialBound",
+  "review_scope": {
+    "boundary_cases": "Both inequalities on t and both interval endpoints are inclusive. When k = 1, only t = 1 is admissible and {0} works. The k ≥ 1 guard excludes the natural-subtraction behavior at zero.",
+    "correspondence": {
+      "conclusion": "For every admissible k and t, a k-element witness lies in the closed interval and has ordinary double-sumset cardinality t. The target asserts existence in the affirmative direction.",
+      "correspondence": "Integer interval membership agrees with the finite natural interval, and the embedding preserves distinct element and sum counts. The positive restrictions on the polynomial constants preserve the existence assertion. Relative to the later formulation, the frozen target also covers k = 1, handled by {0}.",
+      "definitions": "Ordinary double sums allow repeated summands and count distinct sum values. A finite natural-number set in Finset.Icc 0 (c * k ^ n) represents a finite integer set in the paper's closed interval.",
+      "hypotheses": "The same positive integers c and n are selected before the positive k and the admissible integer t. Each t is positive and the interval coordinates are nonnegative, so Lean represents both without loss over the naturals.",
+      "reviewer": "site-review-ZbC4MJHx28E3GA-u6Hz38vHn4sMlSpJMxB27lAsGXc4",
+      "scope": "The target corresponds to the ordinary polynomial coordinate question. The running-time question in 2025 Problem 6 and the restricted question in Problem 7 have independent specifications. The sources give the admissible range and exponential witnesses, and the pinned TrureTuring ordinary branch gives the quartic bound.",
+      "source_statement": "The coordinate-bound sentences of Melvyn B. Nathanson's Problem 6, arXiv:2411.02365v5, §4, p. 11, agree with the ordinary subquestion of Problem 1, arXiv:2603.15556v4, §4, p. 4. Theorem 5 and the later Theorem 1 identify the admissible counts."
+    },
+    "dependencies": "The statement uses Mathlib pointwise Finset addition, binomial coefficients and finite natural-number intervals. The proof adapter uses result.1 at TrureTuring commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "domains": "The two constants, size and count use naturals with the stated positivity and admissibility conditions. The source's integer witnesses lie in a nonnegative interval, and the target uses finite natural-number sets.",
+    "nonvacuity": "For k = 2, t = 3 is admissible and a witness needs two distinct coordinates. For k = 3, counts five and six are both admissible and are realized by {0,1,2} and {0,1,3}, respectively.",
+    "preparer": "site-publication-68710fc091da01178cf7d6d45436913719019525",
+    "reviewer": "site-review-ZbC4MJHx28E3GA-u6Hz38vHn4sMlSpJMxB27lAsGXc4",
+    "source_sha256": "d9b69d434c8cf63d12344fa6f9a32e7df5ff8a6c2d781b1cb58dd65de9c00d6f",
+    "target_digest": "4e2d6925f605f82a28d59588bbad74d3c9589e053cb99e123276f927d06e597c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melvyn B. Nathanson"
+    ],
+    "locator": "arXiv:2411.02365v5, §4, Problem 6, p. 11, the final two sentences asking for a polynomial bound on the coordinates of A. arXiv:2603.15556v4, §4, Problem 1, p. 4, the ordinary double-sumset question for k ≥ 2.",
+    "path": "README.md",
+    "prior_credit": "Nathanson posed the question and proved that the full interval of ordinary double-sumset sizes is attainable using coordinates in [0, 2^k − 1] (Theorem 5 of arXiv:2411.02365v5).",
+    "revision": "68710fc091da01178cf7d6d45436913719019525",
+    "sha256": "d9b69d434c8cf63d12344fa6f9a32e7df5ff8a6c2d781b1cb58dd65de9c00d6f"
+  },
+  "source_digest": "d9b69d434c8cf63d12344fa6f9a32e7df5ff8a6c2d781b1cb58dd65de9c00d6f",
+  "sources": {
+    "README.md": {
+      "sha256": "d9b69d434c8cf63d12344fa6f9a32e7df5ff8a6c2d781b1cb58dd65de9c00d6f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Finset.Basic\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Order.Interval.Finset.Nat\n\nopen scoped Pointwise\n\n/-- A uniform polynomial coordinate bound for ordinary double-sumset realizations. -/\ndef wishpool_target_prop : Prop :=\n  ∃ c n : ℕ, 0 < c ∧ 0 < n ∧\n    ∀ k t : ℕ, 1 ≤ k → 2 * k - 1 ≤ t → t ≤ (k + 1).choose 2 →\n      ∃ A : Finset ℕ, A.card = k ∧ A ⊆ Finset.Icc 0 (c * k ^ n) ∧\n        (A + A).card = t\n",
+    "state": "preparing",
+    "target_digest": "4e2d6925f605f82a28d59588bbad74d3c9589e053cb99e123276f927d06e597c"
+  },
+  "target_id": "proposition"
+}
